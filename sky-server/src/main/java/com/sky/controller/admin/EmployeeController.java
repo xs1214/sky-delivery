@@ -99,4 +99,24 @@ public class EmployeeController {
         employeeService.StartOrStop(status,id);
         return Result.success();
     }
+
+    /**
+     * 根据id查询员工信息
+     */
+    @GetMapping("/{id}")
+    public Result<Employee> QueryById(@PathVariable Long id){
+        log.info("根据id查询员工信息：{}", id);
+        Employee employee = employeeService.QueryById(id);
+        return Result.success(employee);
+    }
+
+    /**
+     * 更新员工信息
+     */
+    @PutMapping
+    public Result updateById(@RequestBody EmployeeDTO employeeDTO){
+        log.info("更新员工信息：{}", employeeDTO);
+        employeeService.updateById(employeeDTO);
+        return Result.success();
+    }
 }
