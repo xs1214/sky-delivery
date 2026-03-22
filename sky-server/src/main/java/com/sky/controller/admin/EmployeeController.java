@@ -90,4 +90,13 @@ public class EmployeeController {
         PageResult pageResult = employeeService.pageQuery(employeePageQueryDTO);
         return Result.success(pageResult);
     }
+    /**
+     * 设置员工状态
+     */
+    @PostMapping("/status/{status}")
+    public Result StartOrStop(@PathVariable Integer status,long id){
+        log.info("启用禁用员工账号:{} {}",status,id);
+        employeeService.StartOrStop(status,id);
+        return Result.success();
+    }
 }

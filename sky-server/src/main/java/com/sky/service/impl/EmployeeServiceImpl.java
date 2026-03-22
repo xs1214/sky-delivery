@@ -102,4 +102,23 @@ public class EmployeeServiceImpl implements EmployeeService {
         List<Employee> records=page.getResult();
         return new PageResult(total,records);
     }
+
+    /**
+     * 设置员工状态
+     * @param status
+     * @param id
+     */
+    @Override
+    public void StartOrStop(Integer status, long id) {
+        /*
+        Employee employee = new Employee();
+        employee.setId(id);
+        employee.setStatus(status);
+        */
+        Employee employee=Employee.builder()
+                .id(id)
+                .status(status)
+                .build();
+        employeeMapper.update(employee);
+    }
 }
