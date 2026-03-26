@@ -12,3 +12,7 @@ sky:
     access-key-id: LTAI5tFWz9KdyKjiK3XERib2
     access-key-secret: qfunhAJo25BSDv6QmIPb7PzJbqjkMs
     bucket-name: sky-shunshen
+  redis:
+    host: localhost
+    port: 6379
+    database: 10
