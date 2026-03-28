@@ -1,6 +1,9 @@
 package com.sky.service;
 
 import com.sky.dto.ShoppingCartDTO;
+import com.sky.entity.ShoppingCart;
+
+import java.util.List;
 
 public interface ShoppCartService {
 
@@ -13,4 +16,11 @@ public interface ShoppCartService {
      * @param shoppingDTO
      */
     void addShoppingCart(ShoppingCartDTO shoppingDTO);
+
+
+    /**
+     * 查看购物车
+     * @return
+     */
+    List<ShoppingCart> showShoppingCart();
 }
