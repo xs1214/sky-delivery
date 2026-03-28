@@ -81,4 +81,13 @@ public class ShoppingCartServiceImpl implements ShoppCartService {
         return list;
 
     }
+
+    /**
+     * 清空购物车
+     */
+    @Override
+    public void clearShoppingCart() {
+        Long useId = BaseContext.getCurrentId();
+        shoppingCartMapper.deleteByUserId(useId);
+    }
 }

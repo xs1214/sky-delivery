@@ -42,4 +42,13 @@ public class ShoppingCartController {
         List<ShoppingCart> list = shoppCartService.showShoppingCart();
         return Result.success(list);
     }
+
+    /**
+     * 清空购物车
+     */
+    @DeleteMapping("/clean")
+    public Result clear(){
+        shoppCartService.clearShoppingCart();
+        return Result.success();
+    }
 }
