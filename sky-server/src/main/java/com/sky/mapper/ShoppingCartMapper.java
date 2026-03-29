@@ -22,7 +22,7 @@ public interface ShoppingCartMapper {
     /**
      * 根据id修改商品数量
      */
-    @Update("update shopping_cart set number=number+#{number} where id=#{id}")
+    @Update("update shopping_cart set number=#{number} where id=#{id}")
     void updateNumberById(ShoppingCart shoppingCart);
 
     /**
@@ -40,4 +40,12 @@ public interface ShoppingCartMapper {
      */
     @Delete("delete from shopping_cart where user_id=#{useId}")
     void deleteByUserId(Long useId);
+
+
+    /**
+     * 根据id删除购物车数据
+     * @param id
+     */
+    @Delete("delete from shopping_cart where id=#{id}")
+    void deleteById(Long id);
 }

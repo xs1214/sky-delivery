@@ -13,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -31,6 +32,7 @@ public class ShoppingCartServiceImpl implements ShoppCartService {
     private SetmealMapper setmealMapper;
 
     @Override
+    @Transactional
     public void addShoppingCart(ShoppingCartDTO shoppingDTO) {
         //判断当前加入购物车的商品是否存在
         ShoppingCart shoppingCart = new ShoppingCart();
@@ -89,5 +91,25 @@ public class ShoppingCartServiceImpl implements ShoppCartService {
     public void clearShoppingCart() {
         Long useId = BaseContext.getCurrentId();
         shoppingCartMapper.deleteByUserId(useId);
+    }
+
+
+    @Override
+    @Transactional
+    public void subShoppingCart(ShoppingCartDTO shoppingDTO) {
+        ShoppingCart shoppingCart = new ShoppingCart();
+        BeanUtils.copyProperties(shoppingDTO, shoppingCart);
+        Long userId = BaseContext.getCurrentId();
+        shoppingCart.setUserId(userId);
+        List<ShoppingCart> list = shoppingCartMapper.list(shoppingCart);
+        if(list!=null&&list.size()>0){
+            ShoppingCart cart=list.get(0);
+            if(cart.getNumber()>1){
+                cart.setNumber(cart.getNumber()-1);
+                shoppingCartMapper.updateNumberById(cart);
+            }else {
+                shoppingCartMapper.deleteById(cart.getId());
+            }
+        }
     }
 }
