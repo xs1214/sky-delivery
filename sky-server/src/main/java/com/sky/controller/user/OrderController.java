@@ -109,4 +109,13 @@ public class OrderController {
         orderService.complete(id);
         return Result.success();
     }
+
+    /**
+     * 客户催单
+     */
+    @GetMapping("/reminder/{id}")
+    public Result remind(@PathVariable("id") Long id) {
+        orderService.remind(id);
+        return Result.success();
+    }
 }
